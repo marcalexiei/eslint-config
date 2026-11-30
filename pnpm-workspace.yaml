@@ -9,3 +9,6 @@ allowBuilds:
   unrs-resolver: true
 
 autoDedupe: true
+
+lockfile:
+  includeResolutionSettings: true
