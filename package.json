@@ -28,7 +28,7 @@
   "prettier": "@marcalexiei/prettier-config",
   "devDependencies": {
     "@changesets/changelog-github": "1.0.1",
-    "@changesets/cli": "3.0.3",
+    "@changesets/cli": "3.1.0",
     "@marcalexiei/prettier-config": "1.1.4",
     "@types/node": "26.6.6",
     "husky": "9.1.7",
