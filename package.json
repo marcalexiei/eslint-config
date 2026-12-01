@@ -27,7 +27,7 @@
   "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
   "prettier": "@marcalexiei/prettier-config",
   "devDependencies": {
-    "@changesets/changelog-github": "1.0.1",
+    "@changesets/changelog-github": "2.0.0",
     "@changesets/cli": "3.0.3",
     "@marcalexiei/prettier-config": "1.1.4",
     "@types/node": "26.6.6",
