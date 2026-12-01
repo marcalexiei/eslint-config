@@ -9,9 +9,9 @@
   },
   "devDependencies": {
     "@marcalexiei/eslint-config": "workspace:*",
-    "eslint": "10.3.0",
-    "eslint-import-resolver-typescript": "4.4.4",
+    "eslint": "10.16.0",
+    "eslint-import-resolver-typescript": "4.4.5",
     "eslint-plugin-import-x": "4.18.1",
-    "typescript-eslint": "8.59.1"
+    "typescript-eslint": "8.74.0"
   }
 }

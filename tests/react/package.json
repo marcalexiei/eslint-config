@@ -13,11 +13,11 @@
   "devDependencies": {
     "@marcalexiei/eslint-config": "workspace:*",
     "@types/react": "19.2.14",
-    "eslint": "10.3.0",
-    "eslint-import-resolver-typescript": "4.4.4",
+    "eslint": "10.16.0",
+    "eslint-import-resolver-typescript": "4.4.5",
     "eslint-plugin-import-x": "4.18.1",
-    "eslint-plugin-react-jsx": "5.7.1",
-    "eslint-plugin-react-x": "5.7.1",
-    "typescript-eslint": "8.59.1"
+    "eslint-plugin-react-jsx": "5.30.7",
+    "eslint-plugin-react-x": "5.30.7",
+    "typescript-eslint": "8.74.0"
   }
 }
