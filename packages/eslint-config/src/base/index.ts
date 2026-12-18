@@ -51,4 +51,4 @@ const baseConfig: Linter.Config = {
   },
 };
 
-export default baseConfig;
+export { baseConfig, baseConfig as default };

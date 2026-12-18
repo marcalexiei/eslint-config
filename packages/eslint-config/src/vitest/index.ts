@@ -15,4 +15,4 @@ const vitestConfig: Linter.Config = {
   rules: VITEST_RULES,
 };
 
-export default vitestConfig;
+export { vitestConfig, vitestConfig as default };

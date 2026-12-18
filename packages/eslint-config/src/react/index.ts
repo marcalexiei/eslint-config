@@ -40,4 +40,4 @@ const reactConfig: Linter.Config = {
   },
 };
 
-export default reactConfig;
+export { reactConfig, reactConfig as default };
