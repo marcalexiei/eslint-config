@@ -9,19 +9,14 @@ const eslint = new ESLint();
 describe('generic', () => {
   it('no errors', async () => {
     const result = await eslint.lintFiles(['./fixtures/generic']);
-    const errorCounter = result.reduce(
-      (sum, { errorCount }) => sum + errorCount,
-      0,
-    );
+    const errorCounter = result.reduce((sum, { errorCount }) => sum + errorCount, 0);
     assert.strictEqual(errorCounter, 0, 'no errors should be found');
   });
 });
 
 describe('consistent-test-filename', () => {
   it('throw error', async () => {
-    const result = await eslint.lintFiles([
-      './fixtures/consistent-test-filename',
-    ]);
+    const result = await eslint.lintFiles(['./fixtures/consistent-test-filename']);
 
     assert.strictEqual(result.length, 1);
 

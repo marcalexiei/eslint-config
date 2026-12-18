@@ -26,10 +26,7 @@ const reactConfig: Linter.Config = {
 
     // `memo(function Name() {})` is how a wrapped component gets its display name
     // https://eslint.org/docs/latest/rules/prefer-arrow-callback
-    'prefer-arrow-callback': [
-      'error',
-      { allowNamedFunctions: true, allowUnboundThis: true },
-    ],
+    'prefer-arrow-callback': ['error', { allowNamedFunctions: true, allowUnboundThis: true }],
 
     // named imports, as in the React docs; namespace imports are left to import-x/no-namespace
     // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/import-style.md

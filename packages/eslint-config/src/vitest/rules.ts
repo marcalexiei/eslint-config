@@ -239,10 +239,7 @@ export const VITEST_RULES: Linter.RulesRecord = {
 
   // `RuleTester` registers its own tests
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/require-hook.md
-  'vitest/require-hook': [
-    'error',
-    { allowedFunctionCalls: ['ruleTester.run'] },
-  ],
+  'vitest/require-hook': ['error', { allowedFunctionCalls: ['ruleTester.run'] }],
 
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/require-local-test-context-for-concurrent-snapshots.md
   'vitest/require-local-test-context-for-concurrent-snapshots': 'error',
