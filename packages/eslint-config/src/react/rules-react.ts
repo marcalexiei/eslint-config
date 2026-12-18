@@ -68,10 +68,6 @@ type ConfigRulesName = Exclude<
   // https://eslint-react.xyz/docs/rules/no-implicit-ref
   | 'no-implicit-ref'
 
-  // experimental
-  // https://eslint-react.xyz/docs/rules/purity
-  | 'purity'
-
   // legacy api
   // https://eslint-react.xyz/docs/rules/no-forward-ref
   | 'no-forward-ref'
@@ -99,10 +95,6 @@ type ConfigRulesName = Exclude<
   // legacy API rule
   // https://eslint-react.xyz/docs/rules/no-default-props
   | 'no-default-props'
-
-  // class related rule
-  // https://eslint-react.xyz/docs/rules/no-direct-mutation-state
-  | 'no-direct-mutation-state'
 
   // user should customize this
   // https://eslint-react.xyz/docs/rules/no-forbidden-props
@@ -139,13 +131,6 @@ type ConfigRulesName = Exclude<
   // class related rule
   // https://eslint-react.xyz/docs/rules/no-unused-class-component-members
   | 'no-unused-class-component-members'
-
-  // not needed
-  // https://eslint-react.xyz/docs/rules/immutability
-  | 'immutability'
-
-  // declaration rule, not a lint rule
-  | 'globals'
 >;
 
 type PluginRulesConfig = Required<
@@ -188,6 +173,10 @@ export const REACT_RULES: Linter.RulesRecord = {
 
   // https://eslint-react.xyz/docs/rules/no-context-provider
   'react-x/no-context-provider': 'error',
+
+  // error boundaries are still written as classes
+  // https://eslint-react.xyz/docs/rules/no-direct-mutation-state
+  'react-x/no-direct-mutation-state': 'error',
 
   // https://eslint-react.xyz/docs/rules/no-duplicate-key
   'react-x/no-duplicate-key': 'error',
@@ -252,6 +241,15 @@ export const REACT_RULES: Linter.RulesRecord = {
 
   // https://eslint-react.xyz/docs/rules/refs
   'react-x/refs': 'error',
+
+  // https://eslint-react.xyz/docs/rules/globals
+  'react-x/globals': 'error',
+
+  // https://eslint-react.xyz/docs/rules/immutability
+  'react-x/immutability': 'error',
+
+  // https://eslint-react.xyz/docs/rules/purity
+  'react-x/purity': 'error',
 
   // https://eslint-react.xyz/docs/rules/set-state-in-effect
   'react-x/set-state-in-effect': 'error',
