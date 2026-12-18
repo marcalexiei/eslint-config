@@ -23,11 +23,11 @@ export const RULES_PLUGIN_IMPORT: Linter.RulesRecord = {
   'import-x/named': 'error',
 
   // ensure default import coupled with default export
-  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/default.md#when-not-to-use-it
-  'import-x/default': 'off',
+  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/default.md
+  'import-x/default': 'error',
 
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/namespace.md
-  'import-x/namespace': 'off',
+  'import-x/namespace': 'error',
 
   // Helpful warnings:
 
@@ -37,11 +37,11 @@ export const RULES_PLUGIN_IMPORT: Linter.RulesRecord = {
 
   // do not allow a default import name to match a named export
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-named-as-default.md
-  'import-x/no-named-as-default': 'off',
+  'import-x/no-named-as-default': 'error',
 
   // warn on accessing default export property names that are also named exports
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-named-as-default-member.md
-  'import-x/no-named-as-default-member': 'off',
+  'import-x/no-named-as-default-member': 'error',
 
   // disallow use of jsdoc-marked-deprecated imports
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-deprecated.md
@@ -118,10 +118,9 @@ export const RULES_PLUGIN_IMPORT: Linter.RulesRecord = {
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/consistent-type-specifier-style.md
   'import-x/consistent-type-specifier-style': ['error', 'prefer-top-level'],
 
-  // disallow namespace imports
-  // TODO: enable?
+  // zod documents the namespace import as the way to import it
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-namespace.md
-  'import-x/no-namespace': 'off',
+  'import-x/no-namespace': ['error', { ignore: ['zod', 'zod/**'] }],
 
   // Ensure consistent use of file extension within the import path
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/extensions.md
@@ -157,7 +156,7 @@ export const RULES_PLUGIN_IMPORT: Linter.RulesRecord = {
 
   // Forbid modules to have too many dependencies
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/max-dependencies.md
-  'import-x/max-dependencies': ['off', { max: 10 }],
+  'import-x/max-dependencies': ['error', { max: 30 }],
 
   // Forbid import of modules using absolute paths
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-absolute-path.md
@@ -176,12 +175,9 @@ export const RULES_PLUGIN_IMPORT: Linter.RulesRecord = {
     },
   ],
 
-  // Warn if a module could be mistakenly parsed as a script by a consumer
-  // leveraging Unambiguous JavaScript Grammar
+  // Warn if a module could be mistakenly parsed as a script
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/unambiguous.md
-  // this should not be enabled until this proposal has at least been *presented* to TC39.
-  // At the moment, it's not a thing.
-  'import-x/unambiguous': 'off',
+  'import-x/unambiguous': 'error',
 
   // Forbid Webpack loader syntax in imports
   // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-webpack-loader-syntax.md
@@ -197,23 +193,12 @@ export const RULES_PLUGIN_IMPORT: Linter.RulesRecord = {
   'import-x/no-named-default': 'error',
 
   // Reports if a module's default export is unnamed
-  // https://github.com/un-ts/eslint-plugin-import-x/blob/d9b712ac7fd1fddc391f7b234827925c160d956f/docs/rules/no-anonymous-default-export.md
-  'import-x/no-anonymous-default-export': [
-    'off',
-    {
-      allowArray: false,
-      allowArrowFunction: false,
-      allowAnonymousClass: false,
-      allowAnonymousFunction: false,
-      allowLiteral: false,
-      allowObject: false,
-    },
-  ],
+  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-anonymous-default-export.md
+  'import-x/no-anonymous-default-export': 'error',
 
   // This rule enforces that all exports are declared at the bottom of the file.
-  // https://github.com/un-ts/eslint-plugin-import-x/blob/98acd6afd04dcb6920b81330114e146dc8532ea4/docs/rules/exports-last.md
-  // TODO: enable?
-  'import-x/exports-last': 'off',
+  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/exports-last.md
+  'import-x/exports-last': 'error',
 
   // Reports when named exports are not grouped together in a single export declaration
   // or when multiple assignments to CommonJS module.exports or exports object are present

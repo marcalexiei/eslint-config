@@ -1,13 +1,14 @@
-import * as React from 'react';
+import { useEffect, useMemo } from 'react';
+import type { JSX } from 'react';
 
 interface HookComponentProps {
   boh?: string;
 }
 
-export function HookComponent(props: HookComponentProps): React.JSX.Element {
+export function HookComponent(props: HookComponentProps): JSX.Element {
   const { boh } = props;
 
-  React.useEffect(() => {
+  useEffect(() => {
     boh?.trim();
   }, []);
 
@@ -15,7 +16,7 @@ export function HookComponent(props: HookComponentProps): React.JSX.Element {
     return <>react-hooks</>;
   }
 
-  const data = React.useMemo(() => boh.trim(), []);
+  const data = useMemo(() => boh.trim(), []);
 
   return <>Something: {data}</>;
 }

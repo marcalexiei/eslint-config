@@ -1,15 +1,16 @@
-import * as React from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import type { JSX } from 'react';
 
 import { TestComponent } from './TestComponent';
 
-export function AnotherComponent(): React.JSX.Element {
-  const [foo, setFoo] = React.useState('');
+export function AnotherComponent(): JSX.Element {
+  const [foo, setFoo] = useState('');
 
-  React.useEffect(() => {
+  useEffect(() => {
     foo.substring(0, 1);
   }, [foo]);
 
-  const handleClick = React.useCallback(() => {
+  const handleClick = useCallback(() => {
     setFoo('ciao');
   }, []);
 

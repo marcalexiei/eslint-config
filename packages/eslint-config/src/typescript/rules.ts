@@ -587,8 +587,25 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   '@typescript-eslint/use-unknown-in-catch-callback-variable': 'error',
 };
 
+// the TypeScript compiler checks these, and the rules report valid code such as default imports of CommonJS modules
+const IMPORT_RULES_HANDLED_BY_TS = {
+  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/default.md
+  'import-x/default': 'off',
+
+  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/namespace.md
+  'import-x/namespace': 'off',
+
+  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-named-as-default-member.md
+  'import-x/no-named-as-default-member': 'off',
+
+  // reports ambient declaration files, which have no imports or exports
+  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/unambiguous.md
+  'import-x/unambiguous': 'off',
+} satisfies Linter.RulesRecord;
+
 export const TYPESCRIPT_RULES: Linter.RulesRecord = {
   ...ESLINT_RULES_HANDLED_BY_TS,
   ...ESLINT_RULES_HANDLED_BY_TS_OPTIONS,
   ...TYPESCRIPT_RULES_CONFIG,
+  ...IMPORT_RULES_HANDLED_BY_TS,
 };
