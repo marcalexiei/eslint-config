@@ -34,7 +34,7 @@ The following presets are available:
 >
 > - `strict` - replace `typedef` rule and allows type-checking rule to work as expected
 > - `noImplicitAny` - replace `typedef` rule
-> - `noImplicitReturns` - replace `typedef` and `consistent-return` rules
+> - `noImplicitReturns` - replace `typedef` rule
 > - `allowUnreachableCode` - replace `no-unreachable` rule
 >
 > ```jsonc

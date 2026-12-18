@@ -67,10 +67,6 @@ const ESLINT_RULES_HANDLED_BY_TS = {
 } satisfies Linter.RulesRecord;
 
 const ESLINT_RULES_HANDLED_BY_TS_OPTIONS = {
-  // Handled by "allowUnreachableCode": false tsconfig options
-  // https://typescript-eslint.io/rules/consistent-return/
-  'consistent-return': 'off',
-
   // Handled by `strict` or `noImplicitThis` ts options
   // https://typescript-eslint.io/rules/no-invalid-this/
   // https://eslint.org/docs/rules/no-invalid-this
@@ -148,9 +144,8 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   // https://typescript-eslint.io/rules/ban-ts-comment/
   '@typescript-eslint/ban-ts-comment': 'error',
 
-  // never used this so no need for this rule
   // https://typescript-eslint.io/rules/ban-tslint-comment/
-  '@typescript-eslint/ban-tslint-comment': 'off',
+  '@typescript-eslint/ban-tslint-comment': 'error',
 
   // https://typescript-eslint.io/rules/class-literal-property-style/
   '@typescript-eslint/class-literal-property-style': 'error',
@@ -164,6 +159,10 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
 
   // https://typescript-eslint.io/rules/consistent-indexed-object-style/
   '@typescript-eslint/consistent-indexed-object-style': 'error',
+
+  // https://typescript-eslint.io/rules/consistent-return/
+  'consistent-return': 'off',
+  '@typescript-eslint/consistent-return': 'error',
 
   // https://typescript-eslint.io/rules/consistent-type-assertions/
   '@typescript-eslint/consistent-type-assertions': 'error',
@@ -195,8 +194,9 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
     { accessibility: 'no-public' },
   ],
 
+  // handled by @typescript-eslint/explicit-function-return-type
   // https://typescript-eslint.io/rules/explicit-module-boundary-types/
-  '@typescript-eslint/explicit-module-boundary-types': 'error',
+  '@typescript-eslint/explicit-module-boundary-types': 'off',
 
   // https://typescript-eslint.io/rules/init-declarations/
   'init-declarations': 'off',
@@ -315,11 +315,8 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   'no-implied-eval': 'off',
   '@typescript-eslint/no-implied-eval': 'error',
 
-  // Disable to avoid error on side effect import like:
-  // - stylesheets
-  // - module with side effect ('moment-duration-format')
   // https://typescript-eslint.io/rules/no-import-type-side-effects/
-  '@typescript-eslint/no-import-type-side-effects': 'off',
+  '@typescript-eslint/no-import-type-side-effects': 'error',
 
   // https://typescript-eslint.io/rules/no-inferrable-types/
   '@typescript-eslint/no-inferrable-types': 'error',
@@ -337,9 +334,12 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   // https://typescript-eslint.io/rules/no-misused-new/
   '@typescript-eslint/no-misused-new': 'error',
 
-  // todo consider enable
+  // `strict` also reports `Promise<T> | T` in conditionals, where the promise is always truthy
   // https://typescript-eslint.io/rules/no-misused-promises/
-  '@typescript-eslint/no-misused-promises': 'off',
+  '@typescript-eslint/no-misused-promises': [
+    'error',
+    { checksConditionals: { flagUnions: 'strict' } },
+  ],
 
   // https://typescript-eslint.io/rules/no-misused-spread/
   '@typescript-eslint/no-misused-spread': 'error',
@@ -353,9 +353,8 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   // https://typescript-eslint.io/rules/no-non-null-asserted-nullish-coalescing/
   '@typescript-eslint/no-non-null-asserted-nullish-coalescing': 'error',
 
-  // Disabled to avoid conflicts with @typescript-eslint/non-nullable-type-assertion-style
   // https://typescript-eslint.io/rules/no-non-null-assertion/
-  '@typescript-eslint/no-non-null-assertion': 'off',
+  '@typescript-eslint/no-non-null-assertion': 'error',
 
   // https://typescript-eslint.io/rules/no-non-null-asserted-optional-chain/
   '@typescript-eslint/no-non-null-asserted-optional-chain': 'error',
@@ -463,13 +462,7 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   '@typescript-eslint/no-useless-constructor': 'error',
 
   // https://typescript-eslint.io/rules/no-useless-default-assignment/
-  // At release time this issue has different issues:
-  // - https://github.com/typescript-eslint/typescript-eslint/issues/11846
-  // - https://github.com/typescript-eslint/typescript-eslint/issues/11847
-  // - https://github.com/typescript-eslint/typescript-eslint/issues/11849
-  // - https://github.com/typescript-eslint/typescript-eslint/issues/11850
-  // so keeping it disabled for now
-  '@typescript-eslint/no-useless-default-assignment': 'off',
+  '@typescript-eslint/no-useless-default-assignment': 'error',
 
   // https://typescript-eslint.io/rules/no-useless-empty-export/
   '@typescript-eslint/no-useless-empty-export': 'error',
@@ -477,8 +470,9 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   // https://typescript-eslint.io/rules/no-wrapper-object-types/
   '@typescript-eslint/no-wrapper-object-types': 'error',
 
+  // conflicts with @typescript-eslint/no-non-null-assertion
   // https://typescript-eslint.io/rules/non-nullable-type-assertion-style/
-  '@typescript-eslint/non-nullable-type-assertion-style': 'error',
+  '@typescript-eslint/non-nullable-type-assertion-style': 'off',
 
   // https://typescript-eslint.io/rules/only-throw-error/
   'no-throw-literal': 'off',
@@ -544,13 +538,13 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   '@typescript-eslint/prefer-string-starts-ends-with': 'error',
 
   // https://typescript-eslint.io/rules/promise-function-async/
-  '@typescript-eslint/promise-function-async': 'off',
+  '@typescript-eslint/promise-function-async': 'error',
 
   // https://typescript-eslint.io/rules/related-getter-setter-pairs/
   '@typescript-eslint/related-getter-setter-pairs': 'error',
 
   // https://typescript-eslint.io/rules/require-array-sort-compare/
-  '@typescript-eslint/require-array-sort-compare': 'off',
+  '@typescript-eslint/require-array-sort-compare': 'error',
 
   // https://typescript-eslint.io/rules/require-await/
   'require-await': 'off',
@@ -571,8 +565,15 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   // https://typescript-eslint.io/rules/strict-void-return/
   '@typescript-eslint/strict-void-return': 'error',
 
+  // a `default` case covers large unions such as `AST_NODE_TYPES`
   // https://typescript-eslint.io/rules/switch-exhaustiveness-check/
-  '@typescript-eslint/switch-exhaustiveness-check': 'off',
+  '@typescript-eslint/switch-exhaustiveness-check': [
+    'error',
+    {
+      allowDefaultCaseForExhaustiveSwitch: true,
+      considerDefaultExhaustiveForUnions: true,
+    },
+  ],
 
   // https://typescript-eslint.io/rules/triple-slash-reference/
   '@typescript-eslint/triple-slash-reference': 'error',
