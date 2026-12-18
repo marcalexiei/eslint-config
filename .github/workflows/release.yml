@@ -36,19 +36,19 @@ jobs:
           permission-pull-requests: write # opens and updates the release PR
 
       - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install Dependencies
-        uses: marcalexiei/github-actions/setup-node-and-pnpm@202034e58f261f22076013cc79dac8aa57546b57 # v5.0.0
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@0fd05072642e9e5a0048c3ea46a678481ef4d847 # v5.1.0
         with:
           cache: false
           ignore-scripts: true
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           github-token: ${{ steps.release-helper.outputs.token }}
           commit-message: 'chore: release'
