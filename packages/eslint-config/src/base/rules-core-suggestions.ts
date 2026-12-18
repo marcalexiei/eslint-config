@@ -562,11 +562,7 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   'no-with': 'error',
 
   // https://eslint.org/docs/rules/object-shorthand
-  'object-shorthand': [
-    'error',
-    'always',
-    { ignoreConstructors: false, avoidQuotes: true },
-  ],
+  'object-shorthand': ['error', 'always', { ignoreConstructors: false, avoidQuotes: true }],
 
   // https://eslint.org/docs/latest/rules/one-var
   'one-var': ['error', 'never'],
@@ -575,10 +571,7 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   'operator-assignment': ['error', 'always'],
 
   // https://eslint.org/docs/rules/prefer-arrow-callback
-  'prefer-arrow-callback': [
-    'error',
-    { allowNamedFunctions: false, allowUnboundThis: true },
-  ],
+  'prefer-arrow-callback': ['error', { allowNamedFunctions: false, allowUnboundThis: true }],
 
   // https://eslint.org/docs/rules/prefer-const
   'prefer-const': [

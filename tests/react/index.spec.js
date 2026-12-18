@@ -9,10 +9,7 @@ const eslint = new ESLint();
 describe('generic', () => {
   it('should not throw errors', async () => {
     const result = await eslint.lintFiles(['./fixtures/generic']);
-    const errorCounter = result.reduce(
-      (sum, { errorCount }) => sum + errorCount,
-      0,
-    );
+    const errorCounter = result.reduce((sum, { errorCount }) => sum + errorCount, 0);
 
     assert.strictEqual(errorCounter, 0, 'no errors should be found');
   });
@@ -62,10 +59,7 @@ describe('display-name', () => {
     assert.strictEqual(fileMessages.length, 1);
 
     const [message] = fileMessages;
-    assert.strictEqual(
-      message.ruleId,
-      'react-x/no-missing-component-display-name',
-    );
+    assert.strictEqual(message.ruleId, 'react-x/no-missing-component-display-name');
     assert.strictEqual(message.severity, 2);
     assert.strictEqual(message.messageId, 'default');
   });
@@ -113,25 +107,13 @@ describe('shorthand-fragment', () => {
 
     const [message1, message2] = fileMessages;
 
-    assert.strictEqual(
-      message1.ruleId,
-      '@eslint-react/kit/jsx-shorthand-fragment',
-    );
+    assert.strictEqual(message1.ruleId, '@eslint-react/kit/jsx-shorthand-fragment');
     assert.strictEqual(message1.severity, 2);
-    assert.strictEqual(
-      message1.message,
-      'Use shorthand syntax for JSX fragments.',
-    );
+    assert.strictEqual(message1.message, 'Use shorthand syntax for JSX fragments.');
 
-    assert.strictEqual(
-      message2.ruleId,
-      '@eslint-react/kit/jsx-shorthand-fragment',
-    );
+    assert.strictEqual(message2.ruleId, '@eslint-react/kit/jsx-shorthand-fragment');
     assert.strictEqual(message2.severity, 2);
-    assert.strictEqual(
-      message2.message,
-      'Use shorthand syntax for JSX fragments.',
-    );
+    assert.strictEqual(message2.message, 'Use shorthand syntax for JSX fragments.');
   });
 });
 
@@ -143,14 +125,8 @@ describe('shorthand-boolean', () => {
     assert.strictEqual(fileMessages.length, 1);
 
     const [message] = fileMessages;
-    assert.strictEqual(
-      message.ruleId,
-      '@eslint-react/kit/jsx-shorthand-boolean',
-    );
+    assert.strictEqual(message.ruleId, '@eslint-react/kit/jsx-shorthand-boolean');
     assert.strictEqual(message.severity, 2);
-    assert.strictEqual(
-      message.message,
-      'Use shorthand syntax for boolean JSX props.',
-    );
+    assert.strictEqual(message.message, 'Use shorthand syntax for boolean JSX props.');
   });
 });

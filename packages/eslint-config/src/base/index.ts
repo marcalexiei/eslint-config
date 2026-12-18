@@ -3,11 +3,7 @@ import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescrip
 import eslintPluginImportX from 'eslint-plugin-import-x';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 
-import {
-  ALL_EXTENSIONS,
-  getTSExtensions,
-  getTSXExtensions,
-} from '../_utils/extensions.js';
+import { ALL_EXTENSIONS, getTSExtensions, getTSXExtensions } from '../_utils/extensions.js';
 
 import { RULES_CORE_LAYOUT } from './rules-core-layout.js';
 import { RULES_CORE_PROBLEMS } from './rules-core-problems.js';
@@ -36,10 +32,7 @@ const baseConfig: Linter.Config = {
     'import-x/extensions': ALL_EXTENSIONS,
     'import-x/external-module-folders': ['node_modules', 'node_modules/@types'],
     'import-x/parsers': {
-      '@typescript-eslint/parser': [
-        ...getTSExtensions({ mode: 'full' }),
-        ...getTSXExtensions(),
-      ],
+      '@typescript-eslint/parser': [...getTSExtensions({ mode: 'full' }), ...getTSXExtensions()],
     },
   },
   rules: {

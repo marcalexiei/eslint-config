@@ -9,10 +9,7 @@ const eslint = new ESLint();
 describe('generic', () => {
   it('no errors', async () => {
     const result = await eslint.lintFiles(['./fixtures/generic']);
-    const errorCounter = result.reduce(
-      (sum, { errorCount }) => sum + errorCount,
-      0,
-    );
+    const errorCounter = result.reduce((sum, { errorCount }) => sum + errorCount, 0);
     assert.strictEqual(errorCounter, 0, 'no errors should be found');
   });
 });
@@ -36,9 +33,7 @@ describe('import', () => {
 
 describe('import-x/extensions', () => {
   it('allows `.js` specifiers resolving to `.ts` files', async () => {
-    const result = await eslint.lintFiles([
-      './fixtures/import-extension-alias',
-    ]);
+    const result = await eslint.lintFiles(['./fixtures/import-extension-alias']);
     const messages = result.flatMap((el) => el.messages);
 
     assert.deepStrictEqual(messages, []);
@@ -56,9 +51,7 @@ describe('import/no-cycle', () => {
       'one error for each file',
     );
     assert.strictEqual(
-      result
-        .flatMap((el) => el.messages)
-        .every((el) => el.ruleId === 'import-x/no-cycle'),
+      result.flatMap((el) => el.messages).every((el) => el.ruleId === 'import-x/no-cycle'),
       true,
       'all error must come from "import/no-cycle"',
     );
@@ -79,13 +72,7 @@ describe('import-type', () => {
 
     const [firstFileError, firstSecondError] = firstFile.messages;
 
-    assert.strictEqual(
-      firstFileError.ruleId,
-      'import-x/consistent-type-specifier-style',
-    );
-    assert.strictEqual(
-      firstSecondError.ruleId,
-      '@typescript-eslint/consistent-type-imports',
-    );
+    assert.strictEqual(firstFileError.ruleId, 'import-x/consistent-type-specifier-style');
+    assert.strictEqual(firstSecondError.ruleId, '@typescript-eslint/consistent-type-imports');
   });
 });

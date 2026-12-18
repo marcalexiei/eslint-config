@@ -1,9 +1,6 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@4/schema.json",
-  "changelog": [
-    "@changesets/changelog-github",
-    { "repo": "marcalexiei/eslint-config" }
-  ],
+  "changelog": ["@changesets/changelog-github", { "repo": "marcalexiei/eslint-config" }],
   "commit": false,
   "fixed": [],
   "linked": [],

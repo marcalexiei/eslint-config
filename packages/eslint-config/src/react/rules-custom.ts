@@ -15,8 +15,7 @@ function jsxShorthandBoolean(): RuleFunction {
         context.report({
           node,
           message: 'Use shorthand syntax for boolean JSX props.',
-          fix: (fixer) =>
-            fixer.removeRange([node.name.range[1], node.range[1]]),
+          fix: (fixer) => fixer.removeRange([node.name.range[1], node.range[1]]),
         });
       }
     },
@@ -30,8 +29,7 @@ function jsxShorthandFragment(): RuleFunction {
       const { name } = openingElement;
 
       const isFragment =
-        (name.type === AST_NODE_TYPES.JSXIdentifier &&
-          name.name === 'Fragment') ||
+        (name.type === AST_NODE_TYPES.JSXIdentifier && name.name === 'Fragment') ||
         (name.type === AST_NODE_TYPES.JSXMemberExpression &&
           name.object.type === AST_NODE_TYPES.JSXIdentifier &&
           name.object.name === 'React' &&

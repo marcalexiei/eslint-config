@@ -114,10 +114,7 @@ type RulesNameBlocklist =
 // Retrieve all relevant typescript eslint rules
 type PluginRules = Omit<typeof tsEslintPluginRules, RulesNameBlocklist>;
 
-type PluginRulesConfig = PluginRulesRemapper<
-  '@typescript-eslint',
-  PluginRules
-> &
+type PluginRulesConfig = PluginRulesRemapper<'@typescript-eslint', PluginRules> &
   // Core rules can only be disabled here
   Partial<Record<KnownEslintRulesKeys, 'off'>>;
 
@@ -189,10 +186,7 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   '@typescript-eslint/explicit-function-return-type': 'error',
 
   // https://typescript-eslint.io/rules/explicit-member-accessibility/
-  '@typescript-eslint/explicit-member-accessibility': [
-    'error',
-    { accessibility: 'no-public' },
-  ],
+  '@typescript-eslint/explicit-member-accessibility': ['error', { accessibility: 'no-public' }],
 
   // handled by @typescript-eslint/explicit-function-return-type
   // https://typescript-eslint.io/rules/explicit-module-boundary-types/

@@ -216,10 +216,7 @@ export const RULES_CORE_PROBLEMS: Linter.RulesRecord = {
   'no-unsafe-negation': 'error',
 
   // https://eslint.org/docs/latest/rules/no-unsafe-optional-chaining
-  'no-unsafe-optional-chaining': [
-    'error',
-    { disallowArithmeticOperators: true },
-  ],
+  'no-unsafe-optional-chaining': ['error', { disallowArithmeticOperators: true }],
 
   // https://eslint.org/docs/rules/no-unused-private-class-members
   'no-unused-private-class-members': 'error',

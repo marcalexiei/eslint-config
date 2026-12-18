@@ -133,9 +133,7 @@ type ConfigRulesName = Exclude<
   | 'no-unused-class-component-members'
 >;
 
-type PluginRulesConfig = Required<
-  PluginRuleNamesRemapper<'react-x', ConfigRulesName>
->;
+type PluginRulesConfig = Required<PluginRuleNamesRemapper<'react-x', ConfigRulesName>>;
 
 export const REACT_RULES: Linter.RulesRecord = {
   // https://eslint-react.xyz/docs/rules/exhaustive-deps

@@ -15,9 +15,7 @@ type PluginRuleNames =
 
 type ConfigRulesName = Exclude<PluginRuleNames, ''>;
 
-type PluginRulesConfig = Required<
-  PluginRuleNamesRemapper<'react-jsx', ConfigRulesName>
->;
+type PluginRulesConfig = Required<PluginRuleNamesRemapper<'react-jsx', ConfigRulesName>>;
 
 export const JSX_RULES: Linter.RulesRecord = {
   // https://www.eslint-react.xyz/docs/rules/jsx-no-children-prop
