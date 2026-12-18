@@ -9,7 +9,7 @@
   /** array assignment */
   let myNumber: number | undefined;
   // eslint-disable-next-line prefer-const,@typescript-eslint/no-unused-vars
-  myNumber = array[0];
+  [myNumber] = array;
 }
 
 {
@@ -25,5 +25,5 @@
 
   let what: boolean;
   // eslint-disable-next-line @typescript-eslint/no-unused-vars,prefer-const
-  what = obj.what;
+  ({ what } = obj);
 }

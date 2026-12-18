@@ -4,14 +4,8 @@ export const PREFER_DESTRUCTURING_RULE_SETTING: ESLintRules['prefer-destructurin
   [
     'error',
     {
-      VariableDeclarator: {
-        array: true,
-        object: true,
-      },
-      AssignmentExpression: {
-        array: false,
-        object: false,
-      },
+      array: true,
+      object: true,
     },
     {
       enforceForRenamedProperties: false,

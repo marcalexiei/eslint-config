@@ -7,6 +7,16 @@ import type { Linter } from 'eslint';
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/unbound-method.md
  */
 export const VITEST_RULES: Linter.RulesRecord = {
+  // a test file holds whole suites, and a `describe` body counts as one function
+  // https://eslint.org/docs/latest/rules/max-lines
+  'max-lines': 'off',
+
+  // https://eslint.org/docs/latest/rules/max-lines-per-function
+  'max-lines-per-function': 'off',
+
+  // https://eslint.org/docs/latest/rules/max-statements
+  'max-statements': 'off',
+
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/consistent-each-for.md
   'vitest/consistent-each-for': [
     'error',

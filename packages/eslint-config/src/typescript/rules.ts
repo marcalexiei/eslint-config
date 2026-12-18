@@ -460,7 +460,7 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
 
   // https://typescript-eslint.io/rules/no-useless-constructor/
   'no-useless-constructor': 'off',
-  '@typescript-eslint/no-useless-constructor': 'off',
+  '@typescript-eslint/no-useless-constructor': 'error',
 
   // https://typescript-eslint.io/rules/no-useless-default-assignment/
   // At release time this issue has different issues:
