@@ -7,7 +7,7 @@ export function AnotherComponent(): JSX.Element {
   const [foo, setFoo] = useState('');
 
   useEffect(() => {
-    foo.substring(0, 1);
+    foo.trim();
   }, [foo]);
 
   const handleClick = useCallback(() => {

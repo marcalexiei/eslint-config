@@ -1,6 +1,7 @@
 import type { ESLint, Linter } from 'eslint';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import eslintPluginImportX from 'eslint-plugin-import-x';
+import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 
 import {
   ALL_EXTENSIONS,
@@ -12,6 +13,7 @@ import { RULES_CORE_LAYOUT } from './rules-core-layout.js';
 import { RULES_CORE_PROBLEMS } from './rules-core-problems.js';
 import { RULES_CORE_SUGGESTION } from './rules-core-suggestions.js';
 import { RULES_PLUGIN_IMPORT } from './rules-plugin-import.js';
+import { RULES_PLUGIN_UNICORN } from './rules-plugin-unicorn.js';
 
 const baseConfig: Linter.Config = {
   name: '@marcalexiei/eslint-config/base',
@@ -26,6 +28,7 @@ const baseConfig: Linter.Config = {
   },
   plugins: {
     'import-x': eslintPluginImportX as unknown as ESLint.Plugin,
+    unicorn: eslintPluginUnicorn,
   },
   settings: {
     /** @see https://github.com/un-ts/eslint-plugin-import-x/releases/tag/v4.6.0 */
@@ -44,6 +47,7 @@ const baseConfig: Linter.Config = {
     ...RULES_CORE_SUGGESTION,
     ...RULES_CORE_LAYOUT,
     ...RULES_PLUGIN_IMPORT,
+    ...RULES_PLUGIN_UNICORN,
   },
 };
 

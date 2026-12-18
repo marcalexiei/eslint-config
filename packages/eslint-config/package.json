@@ -7,7 +7,7 @@
     "access": "public"
   },
   "engines": {
-    "node": "^20.19 || ^22 || >=24"
+    "node": "^22.13 || >=24"
   },
   "repository": {
     "type": "git",
@@ -51,11 +51,12 @@
   },
   "peerDependencies": {
     "@vitest/eslint-plugin": "^1.6.28",
-    "eslint": "^10",
+    "eslint": "^10.4.0",
     "eslint-import-resolver-typescript": "^4.0.0",
     "eslint-plugin-import-x": "^4.20.3",
     "eslint-plugin-react-jsx": "^5.7.1",
     "eslint-plugin-react-x": "^5.7.1",
+    "eslint-plugin-unicorn": "^81.0.2",
     "typescript-eslint": "^8.76.0"
   },
   "peerDependenciesMeta": {
@@ -78,6 +79,7 @@
     "eslint-plugin-import-x": "4.20.3",
     "eslint-plugin-react-jsx": "5.30.9",
     "eslint-plugin-react-x": "5.30.9",
+    "eslint-plugin-unicorn": "81.0.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0"
   }

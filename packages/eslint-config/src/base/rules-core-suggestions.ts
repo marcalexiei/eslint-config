@@ -390,8 +390,9 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-multi-str
   'no-multi-str': 'error',
 
+  // handled by unicorn/no-negated-condition
   // https://eslint.org/docs/latest/rules/no-negated-condition
-  'no-negated-condition': 'error',
+  'no-negated-condition': 'off',
 
   // https://eslint.org/docs/latest/rules/no-nested-ternary
   'no-nested-ternary': 'error',
@@ -432,12 +433,12 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-regex-spaces
   'no-regex-spaces': 'error',
 
-  // https://eslint.org/docs/rules/no-restricted-exports
+  // `default` is omitted: unicorn/prefer-export-from requires `export { default } from`
+  // https://eslint.org/docs/latest/rules/no-restricted-exports
   'no-restricted-exports': [
     'error',
     {
       restrictedNamedExports: [
-        'default', // use `export default` to provide a default export
         'then', // this will cause tons of confusion when your module is dynamically `import()`ed, and will break in most node ESM versions
       ],
     },
@@ -449,7 +450,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-restricted-imports
   'no-restricted-imports': 'off',
 
-  // https://eslint.org/docs/rules/no-restricted-properties
+  // `isNaN`, `isFinite` and `Math.pow` are handled by unicorn/prefer-number-properties and prefer-exponentiation-operator
+  // https://eslint.org/docs/latest/rules/no-restricted-properties
   'no-restricted-properties': [
     'error',
     {
@@ -458,47 +460,12 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
       message: 'arguments.callee is deprecated',
     },
     {
-      object: 'global',
-      property: 'isFinite',
-      message: 'Please use Number.isFinite instead',
-    },
-    {
-      object: 'self',
-      property: 'isFinite',
-      message: 'Please use Number.isFinite instead',
-    },
-    {
-      object: 'window',
-      property: 'isFinite',
-      message: 'Please use Number.isFinite instead',
-    },
-    {
-      object: 'global',
-      property: 'isNaN',
-      message: 'Please use Number.isNaN instead',
-    },
-    {
-      object: 'self',
-      property: 'isNaN',
-      message: 'Please use Number.isNaN instead',
-    },
-    {
-      object: 'window',
-      property: 'isNaN',
-      message: 'Please use Number.isNaN instead',
-    },
-    {
       property: '__defineGetter__',
       message: 'Please use Object.defineProperty instead.',
     },
     {
       property: '__defineSetter__',
       message: 'Please use Object.defineProperty instead.',
-    },
-    {
-      object: 'Math',
-      property: 'pow',
-      message: 'Use the exponentiation operator (**) instead.',
     },
   ],
 

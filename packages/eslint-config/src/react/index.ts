@@ -1,6 +1,7 @@
 import type { Linter } from 'eslint';
 import eslintJsxPlugin from 'eslint-plugin-react-jsx';
 import eslintReactPlugin from 'eslint-plugin-react-x';
+import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 
 import { ALL_TS_EXTENSIONS_MINIMATCH } from '../_utils/extensions.js';
 
@@ -16,6 +17,7 @@ const reactConfig: Linter.Config = {
     ...CUSTOM_RULES.plugins,
     'react-x': eslintReactPlugin,
     'react-jsx': eslintJsxPlugin,
+    unicorn: eslintPluginUnicorn,
   },
   rules: {
     ...CUSTOM_RULES.rules,
@@ -27,6 +29,13 @@ const reactConfig: Linter.Config = {
     'prefer-arrow-callback': [
       'error',
       { allowNamedFunctions: true, allowUnboundThis: true },
+    ],
+
+    // named imports, as in the React docs; namespace imports are left to import-x/no-namespace
+    // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/import-style.md
+    'unicorn/import-style': [
+      'error',
+      { styles: { react: { default: false, named: true, namespace: true } } },
     ],
   },
 };
