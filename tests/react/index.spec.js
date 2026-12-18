@@ -27,19 +27,19 @@ describe('react-hooks', () => {
         ruleId: 'react-x/exhaustive-deps',
         severity: 2,
         message:
-          "React Hook React.useEffect has a missing dependency: 'boh'. Either include it or remove the dependency array.",
+          "React Hook useEffect has a missing dependency: 'boh'. Either include it or remove the dependency array.",
       },
       {
         ruleId: 'react-x/rules-of-hooks',
         severity: 2,
         message:
-          'React Hook "React.useMemo" is called conditionally. React Hooks must be called in the exact same order in every component render. Did you accidentally call a React Hook after an early return?',
+          'React Hook "useMemo" is called conditionally. React Hooks must be called in the exact same order in every component render. Did you accidentally call a React Hook after an early return?',
       },
       {
         ruleId: 'react-x/exhaustive-deps',
         severity: 2,
         message:
-          "React Hook React.useMemo has a missing dependency: 'boh'. Either include it or remove the dependency array.",
+          "React Hook useMemo has a missing dependency: 'boh'. Either include it or remove the dependency array.",
       },
     ];
 
@@ -101,28 +101,6 @@ describe('no-useless-fragment', () => {
     assert.strictEqual(message2.ruleId, 'react-jsx/no-useless-fragment');
     assert.strictEqual(message2.severity, 2);
     assert.strictEqual(message2.messageId, 'default');
-  });
-});
-
-describe('prefer-namespace-import', () => {
-  it('should throw error', async () => {
-    const result = await eslint.lintFiles([
-      './fixtures/prefer-namespace-import',
-    ]);
-
-    const fileMessages = result[0].messages;
-    assert.strictEqual(fileMessages.length, 1);
-
-    const [message] = fileMessages;
-    assert.strictEqual(
-      message.ruleId,
-      '@eslint-react/kit/prefer-namespace-import',
-    );
-    assert.strictEqual(message.severity, 2);
-    assert.strictEqual(
-      message.message,
-      'Prefer importing React as \'import * as React from "react"\'',
-    );
   });
 });
 

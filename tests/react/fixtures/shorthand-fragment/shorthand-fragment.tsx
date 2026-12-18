@@ -1,10 +1,10 @@
-import * as React from 'react';
 import { Fragment } from 'react';
+import type { JSX } from 'react';
 
-export function TestReactFragment(): React.JSX.Element {
-  return <React.Fragment>react-fragment</React.Fragment>;
+export function TestFragment(): JSX.Element {
+  return <Fragment>fragment</Fragment>;
 }
 
-export function TestFragment(): React.JSX.Element {
-  return <Fragment>fragment</Fragment>;
+export function TestAnotherFragment(): JSX.Element {
+  return <Fragment>another fragment</Fragment>;
 }

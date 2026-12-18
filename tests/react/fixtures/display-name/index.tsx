@@ -1,5 +1,5 @@
-import * as React from 'react';
+import { forwardRef } from 'react';
 
-export const DisplayNameComponent = React.forwardRef<HTMLDivElement>(
-  (_, ref) => <div ref={ref}>DisplayNameComponent</div>,
-);
+export const DisplayNameComponent = forwardRef<HTMLDivElement>((_, ref) => (
+  <div ref={ref}>DisplayNameComponent</div>
+));

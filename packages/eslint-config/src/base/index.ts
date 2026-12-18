@@ -34,7 +34,7 @@ const baseConfig: Linter.Config = {
     'import-x/external-module-folders': ['node_modules', 'node_modules/@types'],
     'import-x/parsers': {
       '@typescript-eslint/parser': [
-        ...getTSExtensions({ mode: 'main' }),
+        ...getTSExtensions({ mode: 'full' }),
         ...getTSXExtensions(),
       ],
     },

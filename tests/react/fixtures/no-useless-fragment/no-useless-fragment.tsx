@@ -1,6 +1,6 @@
-import type * as React from 'react';
+import type { JSX } from 'react';
 
-export function Test(): React.JSX.Element {
+export function Test(): JSX.Element {
   return (
     <section>
       <>
@@ -11,6 +11,6 @@ export function Test(): React.JSX.Element {
   );
 }
 
-export function Test2(): React.JSX.Element {
+export function Test2(): JSX.Element {
   return <></>;
 }
