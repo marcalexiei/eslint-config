@@ -233,6 +233,10 @@ export const RULES_PLUGIN_IMPORT: Linter.RulesRecord = {
   // https://github.com/un-ts/eslint-plugin-import-x/blob/44a038c06487964394b1e15b64f3bd34e5d40cde/docs/rules/no-self-import.md
   'import-x/no-self-import': 'error',
 
+  // Forbid a package from importing itself through its own `exports` map
+  // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-self-package-import.md
+  'import-x/no-self-package-import': 'error',
+
   // Forbid cyclical dependencies between modules
   // https://github.com/un-ts/eslint-plugin-import-x/blob/d81f48a2506182738409805f5272eff4d77c9348/docs/rules/no-cycle.md
   'import-x/no-cycle': ['error', { maxDepth: '∞' }],

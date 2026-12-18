@@ -1,5 +1,6 @@
 import React from 'react';
 
 export function Test(): React.JSX.Element {
-  return <div />;
+  const id = React.useId();
+  return <div id={id} />;
 }
