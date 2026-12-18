@@ -18,4 +18,4 @@ const typescriptConfig: Linter.Config = {
   rules: { ...TYPESCRIPT_RULES },
 };
 
-export default typescriptConfig;
+export { typescriptConfig, typescriptConfig as default };
