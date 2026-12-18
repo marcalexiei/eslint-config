@@ -1,5 +1,86 @@
 # @marcalexiei/eslint-config
 
+## 9.0.0
+
+### Major Changes
+
+- [#218](https://github.com/marcalexiei/eslint-config/pull/218) [`04392b4`](https://github.com/marcalexiei/eslint-config/commit/04392b45408db6593a009a9a5294ec239cc421ca) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat(base)!: align the core rules with `@marcalexiei/oxlint-config`
+
+  - Enable `accessor-pairs`, `complexity` (30), `func-name-matching`, `id-length`, `logical-assignment-operators`, `max-lines` (500), `max-lines-per-function` (200), `max-statements` (30), `no-div-regex`, `no-implicit-globals`, `no-unexpected-multiline`, `no-unused-labels`, `no-useless-constructor`, `no-warning-comments` and `sort-vars`
+  - Turn off `max-lines`, `max-lines-per-function` and `max-statements` in test files
+  - Report `no-alert`, `no-console` and `no-constant-condition` as errors
+  - Use the default options of `array-callback-return`, `eqeqeq`, `func-names`, `getter-return` and `no-return-assign`
+  - `new-cap` no longer allows `Immutable.Map`, `Immutable.Set` and `Immutable.List`
+  - `prefer-destructuring` also applies to assignments
+  - Enable `@typescript-eslint/no-useless-constructor`
+
+- [#219](https://github.com/marcalexiei/eslint-config/pull/219) [`babe2df`](https://github.com/marcalexiei/eslint-config/commit/babe2df3b0edcaa03ce635effc8c262386461532) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat(import)!: align the `import-x` rules with `@marcalexiei/oxlint-config`
+
+  - Enable `default`, `namespace`, `exports-last`, `max-dependencies` (30), `no-anonymous-default-export`, `no-named-as-default`, `no-named-as-default-member` and `unambiguous`
+  - Turn off `default`, `namespace` and `no-named-as-default-member` in the TypeScript config: the compiler checks them
+  - Turn off `unambiguous` in the TypeScript config: it reports ambient declaration files
+  - Enable `no-namespace`, except for `zod`
+  - Drop the `@eslint-react/kit/prefer-namespace-import` rule: React is imported through named imports
+  - Parse imported `.mts` and `.cts` files with the TypeScript parser
+
+- [#221](https://github.com/marcalexiei/eslint-config/pull/221) [`840f1ba`](https://github.com/marcalexiei/eslint-config/commit/840f1ba806b67a00a28a875a61c9c2fad22ccd27) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat(react)!: align the React rules with `@marcalexiei/oxlint-config`
+
+  - Enable `react-x/globals`, `react-x/immutability`, `react-x/purity` and `react-x/no-direct-mutation-state`
+  - Allow named function expressions in `prefer-arrow-callback`, so `memo(function Name() {})` keeps its display name
+
+- [#220](https://github.com/marcalexiei/eslint-config/pull/220) [`30b0c9b`](https://github.com/marcalexiei/eslint-config/commit/30b0c9b18fb89ead66d2088c8be5237322779a1d) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat(typescript)!: align the typescript-eslint rules with `@marcalexiei/oxlint-config`
+
+  - Enable `ban-tslint-comment`, `consistent-return`, `no-import-type-side-effects`, `no-useless-default-assignment`, `promise-function-async` and `require-array-sort-compare`
+  - Enable `no-misused-promises`, flagging every union with a promise in conditionals
+  - Enable `switch-exhaustiveness-check`, accepting a `default` case as exhaustive
+  - Enable `no-non-null-assertion` and turn off `non-nullable-type-assertion-style`, which conflicts with it
+  - Turn off `explicit-module-boundary-types`: `explicit-function-return-type` covers it
+
+- [#222](https://github.com/marcalexiei/eslint-config/pull/222) [`3fb5056`](https://github.com/marcalexiei/eslint-config/commit/3fb5056b1ff29f6ef14a7d2515c4b4ce5d5e4dd7) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat(base)!: add `eslint-plugin-unicorn` with the rules enabled in `@marcalexiei/oxlint-config`
+
+  - Add `eslint-plugin-unicorn` as a peer dependency: `^81.0.2`
+  - Update peer dependency requirement: `eslint` ➡️ `^10.4.0`
+  - Require Node.js `^22.13 || >=24`
+  - Enable the unicorn rules enabled by the oxlint base config, plus `unicorn/import-style` in the React config
+  - Turn off `unicorn/no-useless-undefined`, which conflicts with `consistent-return` and `array-callback-return`
+  - Use lowercase hex digits in `unicorn/number-literal-case`, matching Prettier
+  - Turn off the unicorn rules that typescript-eslint rules already cover in the TypeScript config
+  - Turn off `no-negated-condition`, handled by `unicorn/no-negated-condition`
+  - `no-restricted-exports` no longer restricts `default`, which conflicts with `unicorn/prefer-export-from`
+  - `no-restricted-properties` no longer restricts `isNaN`, `isFinite` and `Math.pow`, handled by `unicorn/prefer-number-properties` and `prefer-exponentiation-operator`
+
+- [#215](https://github.com/marcalexiei/eslint-config/pull/215) [`3fb9e21`](https://github.com/marcalexiei/eslint-config/commit/3fb9e21d64a7ca7cc27737a30eda4c33e728f85c) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat!: support the latest typescript-eslint and import-x
+
+  - Update peer dependency requirements
+    - `typescript-eslint` ➡️ `^8.76.0`
+    - `eslint-plugin-import-x` ➡️ `^4.20.3`
+  - Enable `@typescript-eslint/no-generated-empty-object-type`, `@typescript-eslint/no-unsafe-class-instance-assignment` and `@typescript-eslint/no-unsafe-enum-assignment`
+  - Enable `import-x/no-self-package-import`
+  - Replace the deprecated `@typescript-eslint/no-loop-func` with the core `no-loop-func`
+  - Drop the deprecated `@typescript-eslint/no-restricted-imports`, which had no options and reported nothing
+  - Move `@eslint-react/kit` and `@typescript-eslint/utils` to `dependencies`: the React config imports them at runtime
+
+- [#216](https://github.com/marcalexiei/eslint-config/pull/216) [`4c9a065`](https://github.com/marcalexiei/eslint-config/commit/4c9a065fa730be821775f084c84694d5141c2c2b) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat(vitest)!: enable the new `@vitest/eslint-plugin` rules
+
+  - Update the `@vitest/eslint-plugin` peer dependency requirement to `^1.6.28`
+  - Enable `no-unneeded-async-expect-function`, `prefer-called-with`, `prefer-each`, `prefer-equality-matcher`, `prefer-mock-return-shorthand`, `prefer-to-have-been-called-times`, `require-awaited-expect-poll` and `require-hook`
+  - Leave `prefer-called-once` and `require-test-timeout` off
+
+- [#217](https://github.com/marcalexiei/eslint-config/pull/217) [`4350b17`](https://github.com/marcalexiei/eslint-config/commit/4350b17f6d3391ef16e6ff705683afbe24823116) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat(vitest)!: align the vitest rules with `@marcalexiei/oxlint-config`
+
+  - Enable `no-alias-methods`, `no-large-snapshots`, `no-test-prefixes`, `no-test-return-statement`, `prefer-called-times`, `prefer-describe-function-title`, `prefer-snapshot-hint`, `prefer-strict-equal`, `prefer-to-be`, `prefer-to-be-object` and `require-top-level-describe`
+  - Enable the padding rules, except `padding-around-all` and `padding-around-expect-groups`
+  - Report `no-focused-tests` as a warning and `warn-todo` as an error
+  - Allow function `describe` titles in `valid-title`
+
+### Minor Changes
+
+- [#229](https://github.com/marcalexiei/eslint-config/pull/229) [`5e35689`](https://github.com/marcalexiei/eslint-config/commit/5e35689c379a53c12ae0a9316d1e2f94ce2e46f2) Thanks [@marcalexiei](https://github.com/marcalexiei)! - feat: export each config by name as well as default, like `@marcalexiei/oxlint-config`
+
+  ```js
+  import { baseConfig } from '@marcalexiei/eslint-config/base';
+  ```
+
 ## 8.0.0
 
 ### Major Changes
