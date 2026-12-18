@@ -1,5 +1,13 @@
 # @marcalexiei/eslint-config
 
+## 9.0.1
+
+### Patch Changes
+
+- [#232](https://github.com/marcalexiei/eslint-config/pull/232) [`3b09af5`](https://github.com/marcalexiei/eslint-config/commit/3b09af52e836df0c04217370cd3b668399c41b1f) Thanks [@marcalexiei](https://github.com/marcalexiei)! - fix(vitest): turn off `prefer-describe-function-title`
+
+  Its autofix rewrites calls that are not `describe`, such as `ruleTester.run(rule.name, rule)`: https://github.com/vitest-dev/eslint-plugin-vitest/issues/1008
+
 ## 9.0.0
 
 ### Major Changes
