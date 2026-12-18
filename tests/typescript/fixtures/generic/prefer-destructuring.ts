@@ -8,7 +8,7 @@
 
   /** array assignment */
   let myNumber: number | undefined;
-  // eslint-disable-next-line prefer-const,@typescript-eslint/no-unused-vars
+  // eslint-disable-next-line prefer-const,@typescript-eslint/no-unused-vars,unicorn/no-immediate-mutation
   [myNumber] = array;
 }
 

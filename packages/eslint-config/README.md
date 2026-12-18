@@ -73,7 +73,7 @@ The following presets are available:
 **Install instructions:**
 
 ```shell
-npm i --save-dev eslint @marcalexiei/eslint-config typescript typescript-eslint eslint-plugin-import-x eslint-import-resolver-typescript
+npm i --save-dev eslint @marcalexiei/eslint-config typescript typescript-eslint eslint-plugin-import-x eslint-plugin-unicorn eslint-import-resolver-typescript
 ```
 
 **Configuration:**
@@ -106,7 +106,7 @@ export default defineConfig(base, typescript, {
 **Install instructions:**
 
 ```shell
-npm i --save-dev eslint @marcalexiei/eslint-config typescript typescript-eslint eslint-plugin-import-x eslint-import-resolver-typescript eslint-plugin-react-x eslint-plugin-react-jsx
+npm i --save-dev eslint @marcalexiei/eslint-config typescript typescript-eslint eslint-plugin-import-x eslint-plugin-unicorn eslint-import-resolver-typescript eslint-plugin-react-x eslint-plugin-react-jsx
 ```
 
 **Configuration:**

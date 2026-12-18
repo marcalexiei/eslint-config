@@ -604,9 +604,40 @@ const IMPORT_RULES_HANDLED_BY_TS = {
   'import-x/unambiguous': 'off',
 } satisfies Linter.RulesRecord;
 
+const UNICORN_RULES_HANDLED_BY_TS = {
+  // handled by @typescript-eslint/no-extraneous-class
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-static-only-class.md
+  'unicorn/no-static-only-class': 'off',
+
+  // handled by @typescript-eslint/no-this-alias
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-this-assignment.md
+  'unicorn/no-this-assignment': 'off',
+
+  // handled by @typescript-eslint/await-thenable
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-unnecessary-await.md
+  'unicorn/no-unnecessary-await': 'off',
+
+  // conflicts with @typescript-eslint/promise-function-async and @typescript-eslint/require-await
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-promise-resolve-reject.md
+  'unicorn/no-useless-promise-resolve-reject': 'off',
+
+  // handled by @typescript-eslint/prefer-find
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-array-find.md
+  'unicorn/prefer-array-find': 'off',
+
+  // handled by @typescript-eslint/prefer-includes
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-includes.md
+  'unicorn/prefer-includes': 'off',
+
+  // handled by @typescript-eslint/prefer-string-starts-ends-with
+  // https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-string-starts-ends-with.md
+  'unicorn/prefer-string-starts-ends-with': 'off',
+} satisfies Linter.RulesRecord;
+
 export const TYPESCRIPT_RULES: Linter.RulesRecord = {
   ...ESLINT_RULES_HANDLED_BY_TS,
   ...ESLINT_RULES_HANDLED_BY_TS_OPTIONS,
   ...TYPESCRIPT_RULES_CONFIG,
   ...IMPORT_RULES_HANDLED_BY_TS,
+  ...UNICORN_RULES_HANDLED_BY_TS,
 };

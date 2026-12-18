@@ -1,8 +1,8 @@
 export class MyClass {
   property: unknown;
 
-  constructor() {
-    this.property = 'string';
+  constructor(property: unknown) {
+    this.property = property;
   }
 
   publicMethod(): unknown {
