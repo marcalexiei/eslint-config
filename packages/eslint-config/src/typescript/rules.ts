@@ -109,7 +109,11 @@ type RulesNameBlocklist =
   // https://typescript-eslint.io/rules/no-loss-of-precision
   | 'no-loss-of-precision'
   // https://typescript-eslint.io/rules/no-empty-interface/
-  | 'no-empty-interface';
+  | 'no-empty-interface'
+  // https://typescript-eslint.io/rules/no-loop-func
+  | 'no-loop-func'
+  // https://typescript-eslint.io/rules/no-restricted-imports
+  | 'no-restricted-imports';
 
 // Retrieve all relevant typescript eslint rules
 type PluginRules = Omit<typeof tsEslintPluginRules, RulesNameBlocklist>;
@@ -304,6 +308,9 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   // https://typescript-eslint.io/rules/no-for-in-array/
   '@typescript-eslint/no-for-in-array': 'error',
 
+  // https://typescript-eslint.io/rules/no-generated-empty-object-type/
+  '@typescript-eslint/no-generated-empty-object-type': 'error',
+
   // https://typescript-eslint.io/rules/no-implied-eval/
   'no-implied-eval': 'off',
   '@typescript-eslint/no-implied-eval': 'error',
@@ -319,10 +326,6 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
 
   // https://typescript-eslint.io/rules/no-invalid-void-type/
   '@typescript-eslint/no-invalid-void-type': 'error',
-
-  // https://typescript-eslint.io/rules/no-loop-func/
-  'no-loop-func': 'off',
-  '@typescript-eslint/no-loop-func': 'error',
 
   // https://typescript-eslint.io/rules/no-magic-numbers/
   'no-magic-numbers': 'off',
@@ -362,10 +365,6 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
 
   // https://typescript-eslint.io/rules/no-require-imports/
   '@typescript-eslint/no-require-imports': 'error',
-
-  // https://typescript-eslint.io/rules/no-restricted-imports/
-  'no-restricted-imports': 'off',
-  '@typescript-eslint/no-restricted-imports': 'error',
 
   // https://typescript-eslint.io/rules/no-restricted-types/
   '@typescript-eslint/no-restricted-types': 'error',
@@ -416,8 +415,14 @@ const TYPESCRIPT_RULES_CONFIG: PluginRulesConfig = {
   // https://typescript-eslint.io/rules/no-unsafe-call/
   '@typescript-eslint/no-unsafe-call': 'error',
 
+  // https://typescript-eslint.io/rules/no-unsafe-class-instance-assignment/
+  '@typescript-eslint/no-unsafe-class-instance-assignment': 'error',
+
   // https://typescript-eslint.io/rules/no-unsafe-declaration-merging/
   '@typescript-eslint/no-unsafe-declaration-merging': 'error',
+
+  // https://typescript-eslint.io/rules/no-unsafe-enum-assignment/
+  '@typescript-eslint/no-unsafe-enum-assignment': 'error',
 
   // https://typescript-eslint.io/rules/no-unsafe-enum-comparison/
   '@typescript-eslint/no-unsafe-enum-comparison': 'error',
