@@ -64,11 +64,8 @@ type RuleName =
   | 'valid-typeof';
 
 export const RULES_CORE_PROBLEMS: Linter.RulesRecord = {
-  // https://eslint.org/docs/rules/array-callback-return
-  'array-callback-return': [
-    'error',
-    { allowImplicit: true, checkForEach: false, allowVoid: false },
-  ],
+  // https://eslint.org/docs/latest/rules/array-callback-return
+  'array-callback-return': 'error',
 
   // https://eslint.org/docs/rules/constructor-super
   'constructor-super': 'error',
@@ -76,8 +73,8 @@ export const RULES_CORE_PROBLEMS: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/for-direction
   'for-direction': 'error',
 
-  // https://eslint.org/docs/rules/getter-return
-  'getter-return': ['error', { allowImplicit: true }],
+  // https://eslint.org/docs/latest/rules/getter-return
+  'getter-return': 'error',
 
   // https://eslint.org/docs/rules/no-async-promise-executor
   'no-async-promise-executor': 'error',
@@ -91,7 +88,7 @@ export const RULES_CORE_PROBLEMS: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-compare-neg-zero
   'no-compare-neg-zero': 'error',
 
-  // https://eslint.org/docs/rules/no-cond-assign
+  // https://eslint.org/docs/latest/rules/no-cond-assign
   'no-cond-assign': ['error', 'always'],
 
   // https://eslint.org/docs/rules/no-const-assign
@@ -100,8 +97,8 @@ export const RULES_CORE_PROBLEMS: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-constant-binary-expression
   'no-constant-binary-expression': 'error',
 
-  // https://eslint.org/docs/rules/no-constant-condition
-  'no-constant-condition': 'warn',
+  // https://eslint.org/docs/latest/rules/no-constant-condition
+  'no-constant-condition': 'error',
 
   // https://eslint.org/docs/rules/no-constructor-return
   'no-constructor-return': 'error',
@@ -200,8 +197,8 @@ export const RULES_CORE_PROBLEMS: Linter.RulesRecord = {
   // https://eslint.org/docs/latest/rules/no-undef
   'no-undef': 'error',
 
-  // https://eslint.org/docs/rules/'no-unexpected-multiline'
-  'no-unexpected-multiline': 'off',
+  // https://eslint.org/docs/latest/rules/no-unexpected-multiline
+  'no-unexpected-multiline': 'error',
 
   // https://eslint.org/docs/rules/no-unmodified-loop-condition
   'no-unmodified-loop-condition': 'error',
@@ -218,7 +215,7 @@ export const RULES_CORE_PROBLEMS: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-unsafe-negation
   'no-unsafe-negation': 'error',
 
-  // https://eslint.org/docs/rules/no-unsafe-optional-chaining
+  // https://eslint.org/docs/latest/rules/no-unsafe-optional-chaining
   'no-unsafe-optional-chaining': [
     'error',
     { disallowArithmeticOperators: true },
@@ -246,6 +243,6 @@ export const RULES_CORE_PROBLEMS: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/use-isnan
   'use-isnan': 'error',
 
-  // https://eslint.org/docs/rules/valid-typeof
+  // https://eslint.org/docs/latest/rules/valid-typeof
   'valid-typeof': ['error', { requireStringLiterals: true }],
 } satisfies CoreRulesPicker<RuleName>;

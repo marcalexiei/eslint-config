@@ -146,8 +146,8 @@ type RuleName =
   | 'yoda';
 
 export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
-  // https://eslint.org/docs/rules/accessor-pairs
-  'accessor-pairs': 'off',
+  // https://eslint.org/docs/latest/rules/accessor-pairs
+  'accessor-pairs': 'error',
 
   // https://eslint.org/docs/rules/arrow-body-style
   'arrow-body-style': [
@@ -179,8 +179,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/class-methods-use-this
   'class-methods-use-this': 'error',
 
-  // https://eslint.org/docs/rules/complexity
-  complexity: 'off',
+  // https://eslint.org/docs/latest/rules/complexity
+  complexity: ['error', 30],
 
   // https://eslint.org/docs/rules/consistent-return
   'consistent-return': 'error',
@@ -203,15 +203,14 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/dot-notation
   'dot-notation': 'error',
 
-  // https://eslint.org/docs/rules/eqeqeq
-  eqeqeq: ['error', 'always', { null: 'ignore' }],
+  // https://eslint.org/docs/latest/rules/eqeqeq
+  eqeqeq: 'error',
 
-  /** handled by {@link TYPESCRIPT_RULES['@typescript-eslint/naming-convention']} */
   // https://eslint.org/docs/latest/rules/func-name-matching
-  'func-name-matching': 'off',
+  'func-name-matching': 'error',
 
   // https://eslint.org/docs/latest/rules/func-names
-  'func-names': ['error', 'as-needed'],
+  'func-names': 'error',
 
   // https://eslint.org/docs/latest/rules/func-style
   'func-style': 'off',
@@ -226,9 +225,25 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/id-denylist
   'id-denylist': 'off',
 
-  /** handled by {@link TYPESCRIPT_RULES['@typescript-eslint/naming-convention']} */
-  // https://eslint.org/docs/rules/id-length
-  'id-length': 'off',
+  // https://eslint.org/docs/latest/rules/id-length
+  'id-length': [
+    'error',
+    {
+      exceptions: [
+        // for test context
+        't',
+
+        // alias for version
+        'v',
+
+        // zod namespace
+        'z',
+
+        // unused placeholder
+        '_',
+      ],
+    },
+  ],
 
   /** handled by {@link TYPESCRIPT_RULES['@typescript-eslint/naming-convention']} */
   // https://eslint.org/docs/rules/id-match
@@ -237,8 +252,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/latest/rules/init-declarations
   'init-declarations': 'off',
 
-  // https://eslint.org/docs/rules/logical-assignment-operators
-  'logical-assignment-operators': 'off',
+  // https://eslint.org/docs/latest/rules/logical-assignment-operators
+  'logical-assignment-operators': 'error',
 
   // https://eslint.org/docs/rules/max-classes-per-file
   'max-classes-per-file': ['error', 1],
@@ -247,10 +262,10 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   'max-depth': ['error', { max: 4 }],
 
   // https://eslint.org/docs/latest/rules/max-lines
-  'max-lines': 'off',
+  'max-lines': ['error', { max: 500 }],
 
   // https://eslint.org/docs/latest/rules/max-lines-per-function
-  'max-lines-per-function': 'off',
+  'max-lines-per-function': ['error', { max: 200 }],
 
   // https://eslint.org/docs/latest/rules/max-nested-callbacks
   'max-nested-callbacks': ['error', { max: 5 }],
@@ -259,7 +274,7 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   'max-params': 'error',
 
   // https://eslint.org/docs/latest/rules/max-statements
-  'max-statements': 'off',
+  'max-statements': ['error', { max: 30 }],
 
   // https://eslint.org/docs/latest/rules/new-cap
   'new-cap': [
@@ -268,13 +283,12 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
       newIsCap: true,
       newIsCapExceptions: [],
       capIsNew: false,
-      capIsNewExceptions: ['Immutable.Map', 'Immutable.Set', 'Immutable.List'],
       properties: true,
     },
   ],
 
-  // https://eslint.org/docs/rules/no-alert
-  'no-alert': 'warn',
+  // https://eslint.org/docs/latest/rules/no-alert
+  'no-alert': 'error',
 
   // https://eslint.org/docs/rules/prefer-object-spread
   'no-array-constructor': 'error',
@@ -288,8 +302,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-case-declarations
   'no-case-declarations': 'error',
 
-  // https://eslint.org/docs/rules/no-console
-  'no-console': 'warn',
+  // https://eslint.org/docs/latest/rules/no-console
+  'no-console': 'error',
 
   // https://eslint.org/docs/latest/rules/no-continue
   'no-continue': 'error',
@@ -297,8 +311,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/latest/rules/no-delete-var
   'no-delete-var': 'error',
 
-  // https://eslint.org/docs/rules/no-div-regex
-  'no-div-regex': 'off',
+  // https://eslint.org/docs/latest/rules/no-div-regex
+  'no-div-regex': 'error',
 
   // https://eslint.org/docs/rules/no-else-return
   'no-else-return': ['error', { allowElseIf: false }],
@@ -337,8 +351,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-implicit-coercion
   'no-implicit-coercion': ['error', { allow: ['!!'] }],
 
-  // https://eslint.org/docs/rules/no-implicit-globals
-  'no-implicit-globals': 'off',
+  // https://eslint.org/docs/latest/rules/no-implicit-globals
+  'no-implicit-globals': 'error',
 
   // https://eslint.org/docs/rules/no-implied-eval
   'no-implied-eval': 'error',
@@ -498,8 +512,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
     },
   ],
 
-  // https://eslint.org/docs/rules/no-return-assign
-  'no-return-assign': ['error', 'always'],
+  // https://eslint.org/docs/latest/rules/no-return-assign
+  'no-return-assign': 'error',
 
   // https://eslint.org/docs/rules/no-script-url
   'no-script-url': 'error',
@@ -534,9 +548,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-unused-expressions
   'no-unused-expressions': 'error',
 
-  // no need for this since `no-labels` is enabled
-  // https://eslint.org/docs/rules/no-unused-labels
-  'no-unused-labels': 'off',
+  // https://eslint.org/docs/latest/rules/no-unused-labels
+  'no-unused-labels': 'error',
 
   // https://eslint.org/docs/rules/no-useless-call
   'no-useless-call': 'error',
@@ -550,8 +563,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-useless-concat
   'no-useless-concat': 'error',
 
-  // https://eslint.org/docs/rules/no-useless-constructor
-  'no-useless-constructor': 'off',
+  // https://eslint.org/docs/latest/rules/no-useless-constructor
+  'no-useless-constructor': 'error',
 
   // https://eslint.org/docs/rules/no-useless-escape
   'no-useless-escape': 'error',
@@ -575,8 +588,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/no-void
   'no-void': ['error', { allowAsStatement: true }],
 
-  // https://eslint.org/docs/rules/no-warning-comments
-  'no-warning-comments': 'off',
+  // https://eslint.org/docs/latest/rules/no-warning-comments
+  'no-warning-comments': 'error',
 
   // https://eslint.org/docs/rules/no-with
   'no-with': 'error',
@@ -669,8 +682,8 @@ export const RULES_CORE_SUGGESTION: Linter.RulesRecord = {
   // https://eslint.org/docs/rules/sort-keys
   'sort-keys': 'off',
 
-  // https://eslint.org/docs/rules/sort-vars
-  'sort-vars': 'off',
+  // https://eslint.org/docs/latest/rules/sort-vars
+  'sort-vars': 'error',
 
   // https://eslint.org/docs/latest/rules/strict
   strict: ['error', 'never'],

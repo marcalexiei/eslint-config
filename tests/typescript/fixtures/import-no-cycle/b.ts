@@ -1,5 +1,5 @@
-import { A } from './a';
+import { valueA } from './a';
 
-A.trim();
+valueA.trim();
 
-export const B = 'b';
+export const valueB = 'b';
