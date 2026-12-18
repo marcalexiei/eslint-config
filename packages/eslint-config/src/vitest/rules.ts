@@ -11,6 +11,7 @@ import type { Linter } from 'eslint';
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-test-prefixes.md
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-test-return-statement.md
  * - all padding rules
+ * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-called-once.md (conflicts with prefer-called-times)
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-called-times.md
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-describe-function-title.md
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-expect-assertions.md
@@ -23,6 +24,7 @@ import type { Linter } from 'eslint';
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-to-be-truthy.md (conflicts with prefer-strict-boolean-matchers)
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-to-be.md
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/require-mock-type-parameters.md
+ * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/require-test-timeout.md (a timeout on every test is too noisy)
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/require-top-level-describe.md
  * - https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/unbound-method.md
  */
@@ -101,11 +103,23 @@ export const VITEST_RULES: Linter.RulesRecord = {
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-standalone-expect.md
   'vitest/no-standalone-expect': 'error',
 
+  // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/no-unneeded-async-expect-function.md
+  'vitest/no-unneeded-async-expect-function': 'error',
+
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-called-exactly-once-with.md
   'vitest/prefer-called-exactly-once-with': 'error',
 
+  // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-called-with.md
+  'vitest/prefer-called-with': 'error',
+
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-comparison-matcher.md
   'vitest/prefer-comparison-matcher': 'error',
+
+  // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-each.md
+  'vitest/prefer-each': 'error',
+
+  // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-equality-matcher.md
+  'vitest/prefer-equality-matcher': 'error',
 
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-expect-resolves.md
   'vitest/prefer-expect-resolves': 'error',
@@ -128,6 +142,9 @@ export const VITEST_RULES: Linter.RulesRecord = {
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-mock-promise-shorthand.md
   'vitest/prefer-mock-promise-shorthand': 'error',
 
+  // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-mock-return-shorthand.md
+  'vitest/prefer-mock-return-shorthand': 'error',
+
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-spy-on.md
   'vitest/prefer-spy-on': 'error',
 
@@ -137,8 +154,20 @@ export const VITEST_RULES: Linter.RulesRecord = {
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-to-contain.md
   'vitest/prefer-to-contain': 'error',
 
+  // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-to-have-been-called-times.md
+  'vitest/prefer-to-have-been-called-times': 'error',
+
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-to-have-length.md
   'vitest/prefer-to-have-length': 'error',
+
+  // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/require-awaited-expect-poll.md
+  'vitest/require-awaited-expect-poll': 'error',
+
+  // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/require-hook.md
+  'vitest/require-hook': [
+    'error',
+    { allowedFunctionCalls: ['ruleTester.run'] },
+  ],
 
   // https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-vi-mocked.md.md
   'vitest/prefer-vi-mocked': 'warn',
