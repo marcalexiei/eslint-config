@@ -21,6 +21,13 @@ const reactConfig: Linter.Config = {
     ...CUSTOM_RULES.rules,
     ...JSX_RULES,
     ...REACT_RULES,
+
+    // `memo(function Name() {})` is how a wrapped component gets its display name
+    // https://eslint.org/docs/latest/rules/prefer-arrow-callback
+    'prefer-arrow-callback': [
+      'error',
+      { allowNamedFunctions: true, allowUnboundThis: true },
+    ],
   },
 };
 
