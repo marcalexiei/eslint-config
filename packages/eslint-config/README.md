@@ -1,5 +1,10 @@
 # `@marcalexiei/eslint-config`
 
+> [!WARNING]
+> This repository is archived. `@marcalexiei/eslint-config` now lives in
+> [marcalexiei/configs](https://github.com/marcalexiei/configs/tree/main/packages/eslint-config).
+> The npm package is still maintained, under the same name.
+
 [![CI][CIBadge]][CIURL]
 [![Code style: prettier][CodeStyleBadge]][CodeStyleURL]
 [![Lint: eslint][lintBadge]][lintURL]
